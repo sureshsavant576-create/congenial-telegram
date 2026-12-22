@@ -1,4 +1,4 @@
- 
+
 pipeline {
     agent any
 
@@ -13,21 +13,21 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat '"C:/Users/sures/AppData/Local/Microsoft/WindowsApps/python.exe" -m py_compile app.py'
+                bat '"C:/Users/sures/AppData/Local/Python/pythoncore-3.15-64/python.exe" -m py_compile app.py'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Executing automated tests'
-                bat '"C:/Users/sures/AppData/Local/Microsoft/WindowsApps/python.exe" -m unittest app'
+                bat '"C:/Users/sures/AppData/Local/Python/pythoncore-3.15-64/python.exe" -m unittest app'
             }
         }
 
         stage('Run Application') {
             steps {
                 echo 'Running Python application'
-                bat '"C:/Users/sures/AppData/Local/Microsoft/WindowsApps/python.exe" app.py'
+                bat '"C:/Users/sures/AppData/Local/Python/pythoncore-3.15-64/python.exe" app.py'
             }
         }
     }

@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -12,20 +13,21 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
-                bat 'python -m py_compile app.py'
+                bat '"C:\Users\sures\AppData\Local\Microsoft\WindowsApps\python.exe" -m py_compile app.py'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Executing automated tests'
-                bat 'python -m unittest app'
+                bat '"C:\Users\sures\AppData\Local\Microsoft\WindowsApps\python.exe" -m unittest app'
             }
         }
 
         stage('Run Application') {
             steps {
-                bat 'python app.py'
+                echo 'Running Python application'
+                bat '"C:\Users\sures\AppData\Local\Microsoft\WindowsApps\python.exe" app.py'
             }
         }
     }

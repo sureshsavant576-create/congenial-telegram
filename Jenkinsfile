@@ -14,7 +14,7 @@ pipeline {
             steps {
                 echo 'Checking Python application'
 
-                // To find Python path, run: py -0p in CMD
+                // To find Python path, run: py -0p in CMD ,https://pinggy.io/
 
                 bat '"C:/Users/sures/AppData/Local/Python/pythoncore-3.15-64/python.exe" -m py_compile app.py'
             }

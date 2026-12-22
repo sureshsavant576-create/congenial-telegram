@@ -13,6 +13,9 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking Python application'
+
+                // To find Python path, run: py -0p in CMD
+
                 bat '"C:/Users/sures/AppData/Local/Python/pythoncore-3.15-64/python.exe" -m py_compile app.py'
             }
         }
@@ -20,6 +23,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Executing automated tests'
+
                 bat '"C:/Users/sures/AppData/Local/Python/pythoncore-3.15-64/python.exe" -m unittest app'
             }
         }
@@ -27,6 +31,7 @@ pipeline {
         stage('Run Application') {
             steps {
                 echo 'Running Python application'
+
                 bat '"C:/Users/sures/AppData/Local/Python/pythoncore-3.15-64/python.exe" app.py'
             }
         }
